@@ -1,0 +1,47 @@
+{
+  "name": "gmv-mcp",
+  "version": "1.0.1",
+  "description": "Official open-source MCP server bridge & client config kit for GMV (https://mcp.gmv.dev) — search 370+ verified e-commerce AI tools, Agent Skills, and store MCP servers.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gmv-mcp": "./bin/gmv-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/gmv-mcp.mjs",
+    "health": "node bin/gmv-mcp.mjs --health",
+    "check": "node --check bin/gmv-mcp.mjs && node bin/gmv-mcp.mjs --version && node bin/gmv-mcp.mjs --help > /dev/null"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gmvdotdev/mcp.git"
+  },
+  "homepage": "https://gmv.dev/mcp",
+  "bugs": {
+    "url": "https://github.com/gmvdotdev/mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ecommerce",
+    "shopify",
+    "woocommerce",
+    "amazon-sellers",
+    "claude-code",
+    "cursor",
+    "ai-agents",
+    "streamable-http",
+    "devtools"
+  ]
+}

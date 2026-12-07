@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Syntax check bridge CLI
+        run: node --check bin/gmv-mcp.mjs
+
+      - name: Verify CLI flags
+        run: |
+          node bin/gmv-mcp.mjs --version
+          node bin/gmv-mcp.mjs --help
+
+      - name: Verify HTTPS enforcement
+        run: |
+          if GMV_MCP_URL=http://example.com node bin/gmv-mcp.mjs --health >/dev/null 2>&1; then
+            echo "Expected non-HTTPS URL to be rejected" >&2
+            exit 1
+          fi
+
+      - name: Validate JSON manifests
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const srv = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            const glama = JSON.parse(fs.readFileSync("glama.json", "utf8"));
+            if (!srv.$schema || !srv.name || !srv.version || !Array.isArray(srv.remotes) || srv.remotes.length === 0) {
+              throw new Error("server.json is missing required fields");
+            }
+            if (pkg.version !== srv.version) {
+              throw new Error(`Version mismatch: package.json (${pkg.version}) !== server.json (${srv.version})`);
+            }
+            if (!Array.isArray(glama.maintainers) || glama.maintainers.length === 0) {
+              throw new Error("glama.json is missing maintainers");
+            }
+            console.log(`Validated ${srv.name}@${srv.version} (${srv.remotes[0].url})`);
+          '
