@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gmvdotdev/mcp/blob/main/LICENSE)
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-dev.gmv%2Fgmv--mcp-111827.svg)](https://registry.modelcontextprotocol.io/v0.1/servers/dev.gmv%2Fgmv-mcp/versions/latest)
 [![GMV MCP on Glama](https://glama.ai/mcp/connectors/dev.gmv.mcp/gmv-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/dev.gmv.mcp/gmv-mcp)
-[![mcptry Score](https://img.shields.io/badge/mcptry-Verified_Remote_MCP-10B981.svg)](https://mcptry.com/servers/dev.gmv/gmv-mcp)
+[![mcptry](https://mcptry.com/badge/dev.gmv/gmv-mcp)](https://mcptry.com/servers/dev.gmv/gmv-mcp)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](https://nodejs.org/)
 
 Official open-source **MCP server bridge (`stdio` ↔ Streamable HTTP)**, registry manifest (`server.json`), and copy-ready client configuration kit for **[GMV (`https://mcp.gmv.dev`)](https://gmv.dev/mcp)** — giving AI coding assistants and agent workflows direct, read-only access to **370+ verified e-commerce AI tools, Agent Skills, checked pricing tiers, structured alternatives, and store MCP servers** across Shopify, WooCommerce, Amazon, Etsy, and TikTok Shop.
